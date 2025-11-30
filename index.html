@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decodificador Binário 14–0</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0d0d0d;
+    color: #00ff99;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #111;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00ff99;
+    text-align: center;
+    width: 350px;
+}
+
+h1 {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+input {
+    width: 80%;
+    padding: 12px;
+    margin: 10px 0;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    width: 80%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #00ffff;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    box-shadow: 0 0 15px #00ffff;
+}
+
+#resultado {
+    font-size: 24px;
+    margin-top: 20px;
+    text-shadow: 0 0 10px #00ff00;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Decodificador Bin ↔ Dec</h1>
+
+    <input type="text" id="inputBin" maxlength="4" placeholder="Digite binário (ex: 1010)">
+    <button onclick="binParaDec()">Bin → Dec</button>
+
+    <input type="text" id="inputDec" maxlength="2" placeholder="Digite decimal (0-14)">
+    <button onclick="decParaBin()">Dec → Bin</button>
+
+    <button onclick="ajuda()">Ajuda</button>
+
+    <div id="resultado">Resultado: </div>
+</div>
+
+<audio id="somClick">
+    <source src="https://freesound.org/data/previews/256/256113_3263906-lq.mp3" type="audio/mpeg">
+</audio>
+<audio id="somErro">
+    <source src="https://freesound.org/data/previews/82/82563_1022654-lq.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function tocarSom(tipo) {
+    const somClick = document.getElementById("somClick");
+    const somErro = document.getElementById("somErro");
+    if(tipo === "click") somClick.play();
+    else somErro.play();
+}
+
+function binParaDec() {
+    tocarSom("click");
+    let bin = document.getElementById("inputBin").value;
+    if(!/^[01]{1,4}$/.test(bin)) {
+        document.getElementById("resultado").innerText = "❌ Use apenas 0 e 1 (máx 4 dígitos)";
+        tocarSom("erro");
+        return;
+    }
+    let dec = parseInt(bin,2);
+    if(dec>14) {
+        document.getElementById("resultado").innerText = "❌ Valor máximo: 1110 (14)";
+        tocarSom("erro");
+        return;
+    }
+    document.getElementById("resultado").innerText = "Resultado: " + dec;
+}
+
+function decParaBin() {
+    tocarSom("click");
+    let decStr = document.getElementById("inputDec").value;
+    if(!/^\d{1,2}$/.test(decStr)) {
+        document.getElementById("resultado").innerText = "❌ Digite um número entre 0 e 14";
+        tocarSom("erro");
+        return;
+    }
+    let dec = parseInt(decStr);
+    if(dec<0 || dec>14) {
+        document.getElementById("resultado").innerText = "❌ Valor deve estar entre 0 e 14";
+        tocarSom("erro");
+        return;
+    }
+    let bin = dec.toString(2).padStart(4,"0");
+    document.getElementById("resultado").innerText = "Resultado: " + bin;
+}
+
+function ajuda() {
+    alert("BIN → DEC: Digite um binário de 0 a 1110\nDEC → BIN: Digite um decimal de 0 a 14\nUse apenas números válidos!");
+}
+</script>
+
+</body>
+</html>
